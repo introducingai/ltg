@@ -84,26 +84,6 @@
     if(current>=0)caption(current);
   }
   const slots=[3,1,4,1,0,2,0,0];
-  const porcelainPrints=new Map();
-  function printFor(i){
-    if(porcelainPrints.has(i))return porcelainPrints.get(i);
-    const im=photos[i];
-    if(!im?.naturalWidth)return null;
-    const sheet=document.createElement('canvas'),g=sheet.getContext('2d');
-    const crop=Math.min(im.naturalWidth,im.naturalHeight);
-    const res=Math.min(1200,Math.ceil(crop));
-    sheet.width=sheet.height=res;
-    const y=(im.naturalHeight-crop)/2;
-    const sw=Math.min(im.naturalWidth,crop*aspect);
-    g.drawImage(im,(im.naturalWidth-sw)/2,y,sw,crop,0,i===1?res*.105:0,res,res);
-    g.globalCompositeOperation='color';
-    g.fillStyle='rgba(36,85,174,.82)';g.fillRect(0,0,res,res);
-    g.globalCompositeOperation='screen';
-    g.fillStyle='#040c20';g.fillRect(0,0,res,res);
-    porcelainPrints.set(i,sheet);
-    if(porcelainPrints.size>3)porcelainPrints.delete(porcelainPrints.keys().next().value);
-    return sheet;
-  }
   const photos=projects.map((p,i)=>{
     const link=document.createElement('a'), image=new Image();
     link.href='#'+p.slug; image.alt=p.title;
@@ -123,12 +103,10 @@
     photos.forEach((im,j)=>im.parentElement.classList.toggle('selected',i===j));
   }
 
-  // Project a lattice of hinged porcelain squares through a Three.js camera.
-  // The standing wave drives elevation, hinge angle and the ink contours.
   const camera=new Space.PerspectiveCamera(39,1,.1,100);
   camera.position.z=12; camera.updateMatrixWorld();
-  const v=new Space.Vector3(), rot=new Space.Euler();
-  let W,H,cols,rows,side,scroll=0,px=0,py=0,raf=0,last=0,clock=0,visible=false;
+  const v=new Space.Vector3();
+  let W,H,scroll=0,px=0,py=0,raf=0,last=0,clock=0,visible=false;
   function resize(){
     if(!inverted)return;
     W=art.clientWidth; H=art.clientHeight;
@@ -137,8 +115,6 @@
     canvas.width=W*ratio;canvas.height=H*ratio;
     ctx.setTransform(ratio,0,0,ratio,0,0);
     camera.aspect=W/H;camera.updateProjectionMatrix();
-    side=Math.ceil(Math.max(7,Math.min(W,H)/43,W/92,H/78));
-    cols=Math.ceil(W/side/2)+2; rows=Math.ceil(H/side/2)+2;
     prepare();position();
   }
   function position(){
@@ -153,149 +129,171 @@
   function queue(){
     if(inverted&&visible&&!raf)raf=requestAnimationFrame(draw);
   }
-  // Paint one repeat at print resolution. Rotated corners meet on the grout.
-  function porcelain(){
-    const plate=document.createElement('canvas');
-    plate.width=plate.height=1024;
-    const g=plate.getContext('2d');
-    g.scale(2,2);g.fillStyle='#08132e';g.fillRect(0,0,512,512);
-    g.translate(256,256);
-    function ink(path,color,w=0){
-      const p=new Path2D(path);
-      if(w){g.strokeStyle=color;g.lineWidth=w;g.stroke(p)}
-      else{g.fillStyle=color;g.fill(p)}
-    }
-    function dot(x,y,r,color){
-      g.beginPath();g.arc(x,y,r,0,2*PI);g.fillStyle=color;g.fill();
-    }
-    function repeat(n,fn){
-      g.save();
-      for(let k=0;k<n;k++){fn(k);g.rotate(2*PI/n)}
-      g.restore();
-    }
-    function wash(x,y,X,Y){
-      const b=g.createLinearGradient(x,y,X,Y);
-      ['#173886','#376ac6','#98c5ff','#f0f5ff'].forEach((c,i)=>b.addColorStop(i/3,c));
-      return b;
-    }
-    function leaf(x,y,a,l){
-      g.save();g.translate(x,y);g.rotate(a);g.scale(l/100,l/100);
-      ink('M0 0 Q22 -41 100 -12 Q55 23 0 0',wash(38,9,34,-23));
-      ink('M0 0 Q34 -12 85 -12','#071937',1.6);g.restore();
-    }
-    function rose(x,y,r){
-      g.save();g.translate(x,y);g.scale(r/100,r/100);
-      for(let tier=0;tier<4;tier++){
-        repeat(8-tier,k=>{
-          g.save();g.scale(1,1+.055*sin(k*5+tier));
-          ink('M-38 -49 C-69 -76 -15 -111 5 -98 C34 -108 68 -66 27 -49 Q0 -22 -38 -49',wash(0,-47,8,-100));
-          ink('M-33 -61 Q-15 -95 23 -87','#f4fbff',1.7);
-          g.restore();
-        });
-        g.rotate(.47);g.scale(.69,.69);
-      }
-      dot(0,0,55,'#0c2151');
-      repeat(10,()=>dot(0,-42,7,'#e0ecff'));dot(0,0,18,'#aacfff');
-      g.restore();
-    }
-    repeat(4,()=>{
-      ink('M-256 -256 H256 M-256 -249 H256','#567ab2',1.3);
-      ink('M-245 0 Q-185 -24 -176 -89 C-168 -180 -147 -208 -80 -218 Q-24 -224 0 -249','#648ccf',2);
-      ink('M-250 0 Q-203 -26 -187 -105 C-167 -203 -130 -208 -84 -228 Q-47 -237 0 -254','#d1e6ff',1);
-      for(let f of [-1,1]){
-        g.save();g.scale(f,1);
-        ink('M0 -64 C22 -141 132 -87 130 -155 C129 -206 37 -201 57 -149 C66 -128 99 -136 90 -157 C88 -163 77 -162 78 -156','#84b4fc',3);
-        ink('M42 -111 Q149 -87 169 -19 Q179 23 139 22','#477dd1',2);
-        leaf(26,-93,-1.15,66);leaf(93,-111,-.34,80);
-        leaf(102,-109,.78,83);leaf(54,-107,.51,79);
-        leaf(135,-84,.42,77);leaf(162,-50,-.35,64);
-        leaf(130,-174,.05,53);leaf(127,-179,-1.93,44);
-        leaf(42,-189,-.95,48);leaf(146,-54,1.8,47);
-        for(let k=0;k<9;k++)dot(20+12*k,-77+4*k,3.6-k*.28,'#92baf0');
-        dot(81,-155,5,'#e1f3ff');g.restore();
-      }
-      leaf(0,-79,-PI/2,92);
-      rose(0,-204,36);rose(256,256,75);
-      for(let j=0;j<8;j++)dot(186+j*8,-145-j*3,2.7,'#7297da');
-    });
-    rose(0,0,79);
-    return plate;
-  }
-
-  // Cut the entire repeat into small samples, retaining the same image
-  // coordinates for each sample as the surface ripples.
-  let aspect=1,glaze,grid=[],scale=1,film;
-  function prepare(){
-    if(!glaze)glaze=porcelain();
-    const size=side*2, w=(cols*2+1)*size,h=(rows*2+1)*size;
-    film=document.createElement('canvas');film.width=w;film.height=h;
-    const g=film.getContext('2d'), tile=size*26;
-    const ox=(w/2-13*size)%tile-tile,oy=(h/2-13*size)%tile-tile;
-    for(let y=oy;y<h;y+=tile)
-      for(let x=ox;x<w;x+=tile)g.drawImage(glaze,x,y,tile,tile);
-    scale=Math.min(W*.88,H*.94);
-    aspect=Math.min(1.34,W/scale*1.05);porcelainPrints.clear();
-    grid=[];
-    for(let j=-rows;j<=rows;j++)for(let i=-cols;i<=cols;i++){
-      const x=i*side/scale/aspect,y=j*side/scale,a=Math.atan2(y,x),r=Math.hypot(x,y);
-      grid.push({i,j,x,y,r,a,sx:(i+cols)*size,sy:(j+rows)*size,
-        border:r-.393-.038*cos(8*a)-.016*cos(4*a)});
-    }
-  }
+  // Paint a fourfold azulejo repeat. Lines cross the joints at half a tile.
   const {sin,cos,PI,abs}=Math;
   const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+  function azulejo(){
+    const tile=document.createElement('canvas');
+    tile.width=tile.height=512;
+    const g=tile.getContext('2d');
+    g.translate(256,256);
+    g.fillStyle='#ede7d6';g.fillRect(-256,-256,512,512);
+    function pen(path,c,w=0){
+      const line=new Path2D(path);
+      if(w){g.lineWidth=w;g.strokeStyle=c;g.stroke(line)}
+      else{g.fillStyle=c;g.fill(line)}
+    }
+    const dark='#132d42',blue='#266183',ochre='#cb8338',cream='#f8f2e8';
+    for(let k=0;k<4;k++){
+      g.rotate(PI/2);
+      pen('M0 -256 H256 V0 Q192 -19 160 -96 Q65 -89 0 -256',dark);
+      pen('M25 -256 Q94 -113 162 -119 Q198 -38 256 -23',cream,5);
+      pen('M76 -256 Q117 -175 188 -188 Q173 -119 256 -76 L256 -256',blue);
+      pen('M158 -256 L256 -158 V-256',cream);
+      pen('M197 -256 L256 -197 V-256',ochre);
+      pen('M0 -42 C-46 -65 -78 -146 0 -221 C78 -146 46 -65 0 -42',blue);
+      pen('M0 -83 Q-37 -123 0 -187 Q37 -123 0 -83',cream);
+      pen('M42 -42 Q100 -63 127 -127 Q63 -100 42 -42',dark);
+      pen('M0 0 L-59 -59 L0 -41 L59 -59 Z',dark);
+      pen('M-256 -254 H256','#091d2b',5);
+    }
+    pen('M-29 0 L0 -29 L29 0 L0 29 Z',ochre);
+    return tile;
+  }
+
+  // Individual stones share displaced vertices, like hand-laid calçada.
+  function paving(g,w,h,module,ipanema){
+    let seed=391;
+    const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+    const step=module/18;
+    const row=y=>Array.from({length:Math.ceil(w/step)+5},(_,i)=>[
+      (i-2+(rand()-.5)*.53)*step,(y+(rand()-.5)*.53)*step]);
+    let prev=row(-1);
+    g.fillStyle='#605e56';g.fillRect(0,0,w,h);
+    for(let j=0;j<h/step+2;j++){
+      const next=row(j);
+      for(let i=1;i<next.length;i++){
+        const x=(i-2.5)/18,y=(j-.5)/18;
+        // Alternating rows of rounded links with narrow bridges.
+        const band=Math.round(y-.22*Math.tanh(2.4*cos(2*PI*x))),dx=abs(x-Math.floor(x)-.5);
+        const inset=(dx/.17)**3.2+(abs(y-band+.21)/.22)**3.2<1;
+
+        const link=!!(band%2)!==inset;
+        const black=ipanema
+          ? link
+          : sin(PI*(y*1.36+.37*sin(PI*x)+.047*sin(3*PI*x)))>0;
+        const tone=Math.round((black?30:210)+(rand()-.5)*(black?28:41));
+        g.fillStyle='rgb('+tone+','+(tone+(black?3:-1))+','+(tone+(black?5:-10))+')';
+        g.beginPath();
+        for(const [X,Y] of [prev[i-1],prev[i],next[i],next[i-1]])g.lineTo(X,Y);
+        g.closePath();g.fill();g.lineWidth=step*.065;g.strokeStyle='#595852';g.stroke();
+      }
+      prev=next;
+    }
+  }
+  let layers=[],rx,ry,depth,noise=[];
+  function prepare(){
+    const tile=azulejo(), ratio=Math.min(1.55,devicePixelRatio);
+    rx=Math.min(W*.428,H*.69);ry=Math.min(H*.39,W*.35);
+    depth=Math.min(rx,ry)*.065;
+    const module=Math.max(75,Math.min(W*.25,H*.27,210))*ratio;
+    layers=[0,1,2].map(n=>{
+      const layer=document.createElement('canvas');
+      layer.width=Math.ceil(W*1.2*ratio);layer.height=Math.ceil(H*1.2*ratio);
+      const g=layer.getContext('2d'),w=layer.width,h=layer.height;
+      if(n)paving(g,w,h,module,n===2);
+      else{
+        for(let x=w/2-Math.ceil(w/2/module)*module;x<w;x+=module)
+          for(let y=h/2-Math.ceil(h/2/module)*module;y<h;y+=module)
+            g.drawImage(tile,x,y,module+.4,module+.4);
+      }
+      return layer;
+    });
+    // Stable chips along the cut. Only the broad contour breathes.
+    noise=Array.from({length:186},(_,i)=>sin(i*72.51)*.012+cos(i*1.85)*.008+(i%9===0?.022:0));
+  }
+  function aperture(t,p,shrink,points){
+    const path=new Path2D();
+    noise.forEach((chip,k)=>{
+      const a=2*PI*k/noise.length;
+      const dist=1+chip+.049*sin(3*a+p*.8)+.043*cos(5*a-t*.43)+.021*sin(11*a+t*.28);
+      const x=cos(a),y=sin(a);
+      const X=Math.sign(x)*abs(x)**.83*(rx-shrink)*dist,Y=Math.sign(y)*abs(y)**.86*(ry-shrink)*dist;
+      path.lineTo(X,Y);points.push([X,Y]);
+    });
+    path.closePath();return path;
+  }
+  function wall(t,p){
+    // The tide travels through Lisboa, Copacabana and Ipanema.
+    const route=[0,1,2,0,1,2,0,1,2], phase=p+.29;
+    const index=Math.floor(phase), progress=phase-index;
+    const width=W*1.2,height=H*1.2;
+    const x=-W*.1+sin(t*.44)*W*.028,y=-H*.1+cos(t*.48)*H*.022;
+    ctx.drawImage(layers[route[index]],x,y,width,height);
+    ctx.save();ctx.beginPath();ctx.moveTo(W,0);
+    const stone=Math.max(4,Math.min(W,H)/68);
+    for(let j=0;j<=H+stone;j+=stone){
+      const edge=W*(1.14-1.28*progress+.075*sin(7*j/H+t)+.03*cos(14*j/H-t*.5));
+      const X=stone*Math.round(edge/stone);
+      ctx.lineTo(X,j);ctx.lineTo(X,j+stone);
+    }
+    ctx.lineTo(W,H+stone);ctx.closePath();ctx.clip();
+    ctx.drawImage(layers[route[index+1]],x,y,width,height);ctx.restore();
+    const shade=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.hypot(W,H)*.53);
+    shade.addColorStop(0,'rgba(4,11,18,.02)');shade.addColorStop(1,'rgba(4,11,18,.32)');
+    ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+  }
   function draw(now){
     raf=0;
     if(!visible||!inverted||!W||!H)return;
     if(!paused&&now-last<32){queue();return}
     if(!paused)clock+=Math.min(65,now-last)*.00085;
     last=now;
-    const p=reduced.matches?current:scroll, t=clock+p*PI;
-    const unit=side*8.46/H, start=Math.floor(p), u=p-start;
-    const prints=[printFor(start),start<7&&u>.04?printFor(start+1):null];
-    const front=x=>sin(6*x-1.55*t+px*.5);
+    const p=reduced.matches?current:scroll,t=clock+p*PI;
+    const start=Math.floor(p),u=p-start,cut=smooth((u-.34)/.32);
     const chars=$('#verse').children;
     for(let k=0;k<chars.length;k++){
-      const b=front((k/Math.max(1,chars.length-1)-.5)*.92);
-      chars[k].style.transform='translateY('+(b*.16)+'em) rotateX('+(b*11)+'deg)';
+      const b=sin(6*k/chars.length-1.55*t);
+      chars[k].style.transform='translateY('+(b*.13)+'em) rotateX('+(b*9)+'deg)';
     }
-    ctx.fillStyle='#050a16';ctx.fillRect(0,0,W,H);
-    rot.set(.016*sin(t)+py*.06,.02*cos(t*.7)+px*.075,0);
-    for(const cell of grid){
-      const {i,j,x,y,r,a,border,sx,sy}=cell;
-      const wave=front(x+abs(y)*.72)*.58+.42*cos(13*r-1.24*t+cos(4*a)*.6);
-      const seam=border+.018*wave;
-      const cut=smooth((u-.29-x*.4-.04*wave)/.42);
-      const fade=4*cut*(1-cut);
-      const swell=wave*(.27+.48*Math.exp(-abs(seam)*10));
-      v.set(i*unit,-j*unit,swell*.42).applyEuler(rot);
-      const depth=v.z;
-      v.project(camera);
-      const X=(v.x+1)*W/2,Y=(1-v.y)*H/2+side*swell*.88;
-      if(X< -side||X>W+side||Y< -side||Y>H+side)continue;
-      const width=side*12/(12-depth)*(.972-.05*wave*wave);
-      const height=width*(1-.48*fade-.065*abs(wave));
-      const left=X-width/2,top=Y-height/2;
-      const photo=smooth(-seam*23+.5);
-      if(photo<1||fade>.05){
-        ctx.globalAlpha=.83+.15*wave;
-        ctx.drawImage(film,sx,sy,side*2,side*2,left,top,width,height);
-      }
-      if(photo>0){
-        const im=prints[+(cut>.5)];
-        if(im){
-          const crop=im.width;
-          const f=side/scale*crop,fw=f/aspect;
-          ctx.globalAlpha=photo*(1-fade*.94);
-          ctx.drawImage(im,(crop-fw)/2+x*crop,(crop-f)/2+y*crop,fw,f,left,top,width,height);
-        }
-      }
-      if(abs(seam)<.012||abs(seam-.044)<.006){
-        ctx.globalAlpha=.69+.28*wave;ctx.fillStyle='#d4eaff';
-        ctx.fillRect(left,top,width,height);
-      }
+    wall(t,p);
+    ctx.save();ctx.translate(W/2,H*.47);
+    // Offset the image plane behind the opening in perspective.
+    v.set(px*.55+.13*sin(t*.65),py*.4+.08*cos(t*.5),-1.8).project(camera);
+    const dx=v.x*W/2,dy=v.y*H/2;
+    const rim=[],cutout=[],outer=aperture(t,p,0,rim);
+    ctx.lineJoin='round';ctx.strokeStyle='#eee3cb';ctx.lineWidth=depth*.32;ctx.stroke(outer);
+    ctx.clip(outer);
+    const lip=ctx.createLinearGradient(0,-ry,0,ry);
+    lip.addColorStop(0,'#312920');lip.addColorStop(.52,'#807363');lip.addColorStop(1,'#ddd0b9');
+    ctx.fillStyle=lip;ctx.fillRect(-W,-H,W*2,H*2);
+    const inner=aperture(t,p,depth,cutout);
+    const ox=dx*.24,oy=depth*.35+dy*.24;
+    rim.forEach(([x,y],k)=>{
+      const j=(k+1)%rim.length;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(...rim[j]);
+      ctx.lineTo(cutout[j][0]+ox,cutout[j][1]+oy);
+      ctx.lineTo(cutout[k][0]+ox,cutout[k][1]+oy);ctx.closePath();
+      ctx.fillStyle=noise[k]>0?'#25180637':'#ffeed525';ctx.fill();
+    });
+    ctx.translate(ox,oy);
+    ctx.clip(inner);
+    ctx.fillStyle='#101010';ctx.fillRect(-W,-H,2*W,2*H);
+    function picture(i,alpha){
+      const im=photos[i];
+      if(!im?.naturalWidth||!alpha)return;
+      const fit=Math.max(2.2*rx/im.naturalWidth,2.22*ry/im.naturalHeight);
+      const w=im.naturalWidth*fit,h=im.naturalHeight*fit;
+      ctx.globalAlpha=alpha;
+      ctx.drawImage(im,-w/2+dx*.58,-h/2+dy*.58+([0,.42,.47,.06,0,.18,0,0][i])*(h-2.2*ry),w,h);
+      ctx.globalAlpha=1;
     }
-    ctx.globalAlpha=1;
+    picture(start,1);picture(start+1,cut);
+    // Feathered inner shadow follows the same chipped edge as the mortar.
+    for(let i=1;i<=9;i++){
+      ctx.lineWidth=depth*i*.65;ctx.strokeStyle='rgba(9,7,5,'+(.31/i**.66)+')';ctx.stroke(inner);
+    }
+    ctx.restore();
     if(!paused)queue();
   }
   art.onpointermove=e=>{
