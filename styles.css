@@ -64,47 +64,6 @@ ol,ul{list-style:none}
 .lang button[aria-pressed=true]{color:var(--ink)}
 @media (max-width:639px){.hide-s{display:none!important}.bar{grid-template-columns:auto 1fr auto}.nav{justify-content:flex-end}}
 
-/* tesseract: a obra como um hipercubo de oito células */
-.tess{position:relative;height:calc(var(--steps,9.3) * 100svh);margin-top:calc(var(--bar) * -1)}
-.tess-sticky{position:sticky;top:0;height:100svh;overflow:hidden}
-.tess.flat{height:100svh}
-.tess.flat #tess{display:none}
-#tess{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
-.t-hero{position:absolute;left:var(--m);right:var(--m);top:calc(var(--bar) + 16px);bottom:clamp(20px,4vh,48px);display:flex;flex-direction:column;justify-content:flex-end;gap:22px;pointer-events:none;will-change:opacity,transform}
-.t-hero .hero-meta{margin-bottom:auto;padding-top:8px;max-width:760px}
-.scroll-cue{color:var(--ink-2)}
-.t-info{position:absolute;left:var(--m);bottom:clamp(20px,4vh,48px);max-width:min(46ch,88vw);display:grid;gap:10px;opacity:0;will-change:opacity,transform}
-.ti-title{font-weight:500;font-size:var(--t-display);line-height:.9;letter-spacing:-.05em}
-.ti-title .caret{font-size:.45em}
-.ti-open{justify-self:start;padding:6px 0}
-.t-nav{position:absolute;right:var(--m);top:50%;transform:translateY(-50%);display:grid;gap:2px;opacity:0;transition:opacity .4s}
-.t-nav.on{opacity:1}
-.t-nav button{display:flex;align-items:center;gap:8px;justify-content:flex-end;font:400 var(--t-meta)/1 var(--f-mono);color:var(--ink-2);padding:6px 0;width:100%;transition:color .25s}
-.t-nav button::after{content:"";width:8px;height:8px;background:var(--wine);transform:scale(0);transition:transform .3s var(--ease)}
-.t-nav button.on{color:var(--ink)}
-.t-nav button.on::after{transform:scale(1)}
-.t-nav button:hover{color:var(--ink)}
-.t-bar{position:absolute;left:var(--m);right:var(--m);bottom:10px;height:1px;background:var(--rule)}
-.t-bar i{display:block;height:100%;width:100%;background:var(--wine);transform-origin:left;transform:scaleX(0)}
-@media (max-width:899px){
-  .t-nav{top:auto;bottom:clamp(20px,4vh,48px);transform:none}
-  .t-nav button{padding:4px 0}
-  .t-nav .lbl{display:none}
-  .t-info{max-width:calc(100% - 70px - var(--m))}
-}
-@media (max-width:639px){.t-hero .hero-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-.hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
-.hero-meta dt{font:400 var(--t-meta)/1.4 var(--f-mono);color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em}
-.hero-meta dd{font:400 var(--t-meta)/1.4 var(--f-mono)}
-
-.wordmark{font-weight:500;font-size:var(--t-mega);line-height:.8;letter-spacing:-.06em;margin-left:-.05em;font-variation-settings:"wght" 500;user-select:none;pointer-events:auto}
-@media (min-width:900px){.wordmark{font-size:min(var(--t-mega),10.5vw)}}
-.wordmark .w-line{display:block;white-space:nowrap}
-.wordmark .ch{display:inline-block;font-variation-settings:"wght" var(--w,500);will-change:font-variation-settings}
-.wordmark .caret{font-size:.42em;letter-spacing:0;margin-left:.06em;vertical-align:baseline}
-.lede{max-width:40ch;font-size:clamp(1.05rem,1.35vw,1.3rem);line-height:1.38;letter-spacing:-.012em;text-wrap:pretty}
-
 /* cabeçalhos de secção: MAIÚSCULAS_ como no CV */
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--g);padding:14px 0;border-top:1px solid var(--ink)}
 .sec-title{font-weight:300;font-size:clamp(1.25rem,1.9vw,1.75rem);text-transform:uppercase;letter-spacing:-.005em;line-height:1}
@@ -243,11 +202,45 @@ ol,ul{list-style:none}
   .wipe{display:none}
 }
 
-/* texto sobre as fotografias: inverte o que está por baixo */
-.t-hero,.t-info,.t-nav{color:#fff;mix-blend-mode:difference}
-.t-hero .caret,.t-info .caret,.t-hero .dim,.t-info .dim,.scroll-cue,.t-hero dt{color:inherit}
-.t-info .dim,.t-hero dt,.scroll-cue{opacity:.72}
-.t-nav button{color:rgba(255,255,255,.6)}
-.t-nav button.on,.t-nav button:hover{color:#fff}
-.t-nav button::after{background:#fff}
-.t-bar{background:rgba(127,127,127,.35)}
+/* Montagem */
+#obra{height:650svh}
+#obra.still{height:calc(100svh - var(--bar))}
+.stage{--fold:0;position:sticky;top:var(--bar);height:calc(100svh - var(--bar));min-height:350px;display:flex;flex-direction:column;padding:0 var(--m)}
+.mast{display:flex;align-items:center;justify-content:space-between;height:calc(min(19vw,29svh) * (1 - var(--fold)));opacity:calc(1 - var(--fold));overflow:hidden;flex:none}
+.mast h1{font:500 min(16vw,24svh)/1 var(--f-sans);letter-spacing:-.054em;white-space:nowrap;padding-bottom:.13em;margin-left:-.055em}
+.mast svg{width:min(12vw,18svh);flex:none;fill:#ff5025;transform:rotate(calc(var(--fold)*105deg))}
+.legend,.caption{display:flex;align-items:center;justify-content:space-between;gap:1.5vw;flex:none}
+.legend{padding:14px 0;text-transform:uppercase;border-top:1px solid var(--rule)}
+#spread{display:grid;grid-template-columns:1fr 2.12fr 1fr;gap:clamp(5px,1vw,20px);flex:1;min-height:0;overflow:hidden;grid-template-rows:100%}
+.frame{grid-row:1;overflow:hidden}
+.col0{grid-column:1}
+.col1{grid-column:2}
+.col2{grid-column:3}
+.frame img{width:100%;height:100%;object-fit:cover;transition:scale .65s var(--ease)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.frame:hover img{scale:1.08}}
+.caption{padding:2.3svh 0 3svh}
+#ti-link{font-size:clamp(24px,2.6vw,54px);letter-spacing:-.055em;line-height:1.1;font-weight:500}
+#ti-sub{color:var(--ink-2)}
+#t-nav{display:flex;margin-left:auto;font:12px var(--f-mono)}
+#t-nav button{width:clamp(32px,3vw,55px);height:40px;border-top:1px solid var(--rule)}
+#t-nav button:is(:hover,[aria-current=true]){border-color:#ff5025;box-shadow:inset 0 2px #ff5025}
+.lbl{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}
+@media(max-width:960px){#ti-sub{display:none}}
+@media(max-width:700px){
+ .mast{height:calc(24vw * (1 - var(--fold)))}
+ .mast h1{font-size:15.4vw}
+ .legend{font-size:10px}
+ .legend span:nth-child(2){display:none}
+ #spread{grid-template-columns:1fr 1fr;grid-template-rows:60% 1fr}
+ .col1{grid-area:1/1/2/3}
+ .col0{grid-area:2/1}
+ .col2{grid-area:2/2}
+ .frame{clip-path:inset(0)}
+ .caption{flex-wrap:wrap;justify-content:start;gap:12px;padding:16px 0}
+ #t-nav{width:100%}
+ #t-nav li{flex:1}
+ #t-nav button{width:100%}
+}
+.frame img[src$="matoli-07.jpg"]{object-position:94% center}
+@media(max-width:700px){.mast h1{font-size:min(15.4vw,22svh)}.mast{height:calc(min(24vw,28svh) * (1 - var(--fold)))}}
+@media(max-height:480px){.legend{display:none}.caption{padding:5px 0;gap:4px}}
