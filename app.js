@@ -52,7 +52,7 @@
   function applyStatic() {
     document.documentElement.lang = lang === 'en' ? 'en' : 'pt';
     $$('[data-pt]').forEach(el => { el.textContent = el.dataset[lang] || el.dataset.pt; });
-    $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    $$('.lang [data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     $('#count').textContent = pad(N) + ' ' + t(UI.projects);
     $('#email').dataset.cursor = t(UI.copy);
     $('#spread').dataset.cursor = t(UI.open);
@@ -113,6 +113,7 @@
   const distance = () => Math.max(1,section.offsetHeight - stage.offsetHeight);
   const units = N - 1 + .85;
   function paint() {
+    if(section.hidden){ pending=false; return; }
     pending = false;
     const s = reduce ? active : clamp(-section.getBoundingClientRect().top / distance(),0,1)*units;
     const fold = reduce ? 0 : smooth(0,.65,s);
@@ -306,7 +307,7 @@
     addEventListener('keydown', e => {
       if ((e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey && !/input|textarea/i.test(document.activeElement.tagName)) $('#grid').classList.toggle('on');
     });
-    $$('.lang button').forEach(b => b.addEventListener('click', () => {
+    $$('.lang [data-lang]').forEach(b => b.addEventListener('click', () => {
       lang = b.dataset.lang;
       try { localStorage.setItem('lg-lang', lang); } catch (err) {}
       applyStatic(); renderRows(); renderCV(); onActive(active);

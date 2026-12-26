@@ -17,29 +17,45 @@
 
 <header class="bar" id="bar">
   <a class="mark" href="#top" aria-label="luiza gueiros, início">lg<span class="caret">_</span></a>
-  <span class="meta hide-s" data-pt="Designer gráfica" data-en="Graphic designer">Designer gráfica</span>
+  <div id="gate">
+    <button id="greeting" aria-expanded="false" aria-controls="departure"></button>
+    <div id="departure" hidden>
+      <div class="sample" aria-hidden="true"></div>
+      <button id="switch"></button>
+      <a href="mailto:gueirosluiza@gmail.com" data-pt="Me mande uma mensagem" data-en="Send me a message"></a>
+      <button id="languageHint" data-pt="Idioma da saudação" data-en="Greeting language"></button>
+    </div>
+  </div>
   <nav class="nav" aria-label="Principal">
     <a href="#indice" data-pt="Índice" data-en="Index">Índice</a>
     <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a>
     <a href="#contacto" data-pt="Contacto" data-en="Contact">Contacto</a>
   </nav>
   <div class="lang" role="group" aria-label="Idioma / Language">
-    <button type="button" data-lang="pt" aria-pressed="true">PT</button><span>/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="pt" aria-pressed="true">PT</button><span>/</span><button type="button" data-lang="en" aria-pressed="false">EN</button><span>/</span><button id="zh" lang="zh" aria-pressed="false" title="中文问候 · Chinese greeting">中</button>
   </div>
 </header>
 
 <main id="top">
+  <section id="reverse" hidden>
+    <div class="scene">
+      <nav id="prints" aria-label="Projetos"></nav>
+      <div class="score meta"><button id="return"></button><span id="movement"></span><button id="hold"></button></div>
+      <a id="art"><canvas aria-hidden="true"></canvas><span id="verse"></span></a>
+      <div class="score"><a id="piece"></a><span id="note" class="meta"></span></div>
+    </div>
+  </section>
   <section id="obra">
     <div class="stage">
       <div class="mast">
         <h1>luiza gueiros</h1>
         <svg viewBox="-50 -50 100 100" aria-hidden="true"><ellipse rx="9" ry="49" transform="rotate(0)"/><ellipse rx="9" ry="49" transform="rotate(30)"/><ellipse rx="9" ry="49" transform="rotate(60)"/><ellipse rx="9" ry="49" transform="rotate(90)"/><ellipse rx="9" ry="49" transform="rotate(120)"/><ellipse rx="9" ry="49" transform="rotate(150)"/></svg>
       </div>
-      <div class="legend meta"><span data-pt="Projetos selecionados" data-en="Selected work"></span><span>Rio de Janeiro ↗ Lisboa</span><span data-pt="Role para explorar ↓" data-en="Scroll to explore ↓"></span></div>
+      <div class="legend meta"><span data-pt="Projetos selecionados" data-en="Selected work"></span><span>Rio de Janeiro / Lisboa</span><span data-pt="Role para explorar" data-en="Scroll to explore"></span></div>
       <a id="spread"></a>
       <div class="caption">
         <span class="meta"><b id="ti-n"></b> / <span id="ti-total"></span></span>
-        <a id="ti-link"><span id="ti-title"></span> ↗</a>
+        <a id="ti-link"><span id="ti-title"></span> </a>
         <span class="meta" id="ti-sub"></span>
         <ol id="t-nav"></ol>
       </div>
@@ -112,12 +128,13 @@
   <span class="mark">luiza gueiros<span class="caret">_</span></span>
   <span class="meta" data-pt="© 2026 — todos os projetos são de autoria de Luíza Gueiros" data-en="© 2026 — all projects by Luíza Gueiros">© 2026 — todos os projetos são de autoria de Luíza Gueiros</span>
   <span class="meta hide-s" data-pt="Feito entre Lisboa e o Rio" data-en="Made between Lisbon and Rio">Feito entre Lisboa e o Rio</span>
-  <a class="meta" href="#top">↑ <span data-pt="Topo" data-en="Top">Topo</span></a>
+  <a class="meta" href="#top"><span data-pt="Topo" data-en="Top">Topo</span></a>
+  <span id="visits" class="meta"></span>
 </footer>
 
 <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
   <div class="case-bar">
-    <button type="button" class="meta link" data-close>← <span data-pt="Índice" data-en="Index">Índice</span></button>
+    <button type="button" class="meta link" data-close><span data-pt="Índice" data-en="Index">Índice</span></button>
     <span class="meta" id="case-pos"></span>
     <button type="button" class="meta link" data-close><span data-pt="Fechar" data-en="Close">Fechar</span> ×</button>
   </div>
@@ -130,5 +147,7 @@
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="three-math.js"></script>
+<script src="world.js"></script>
 </body>
 </html>
