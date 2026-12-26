@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>luiza gueiros — design gráfico</title>
+<meta name="claude:search" content="Portfolio website for a graphic designer based in Lisbon, with branding, packaging and editorial projects. Visitors browse a typographic index of projects, turn a scroll-driven 3D tesseract whose eight cells carry the project photographs, and open full case studies with palettes and captions. Minimal, Swiss-style layout with a huge lowercase wordmark, off-white paper, one deep wine colour and Portuguese/English toggle.">
+<meta name="description" content="Luiza Gueiros, designer gráfica. Branding, direção de arte, design editorial e comunicação visual. Rio de Janeiro e Lisboa.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23733a3e'/%3E%3Ctext x='8' y='46' font-family='Helvetica,Arial,sans-serif' font-weight='600' font-size='38' letter-spacing='-3' fill='%23f3e9e6'%3Elg%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#indice"><span data-pt="Saltar para o índice" data-en="Skip to index">Saltar para o índice</span></a>
+
+<header class="bar" id="bar">
+  <a class="mark" href="#top" aria-label="luiza gueiros, início">lg<span class="caret">_</span></a>
+  <span class="meta hide-s" data-pt="Designer gráfica" data-en="Graphic designer">Designer gráfica</span>
+  <nav class="nav" aria-label="Principal">
+    <a href="#indice" data-pt="Índice" data-en="Index">Índice</a>
+    <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a>
+    <a href="#contacto" data-pt="Contacto" data-en="Contact">Contacto</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="pt" aria-pressed="true">PT</button><span>/</span><button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="tess" id="obra" aria-label="Projetos em 3D">
+    <div class="tess-sticky">
+      <canvas id="tess" aria-hidden="true"></canvas>
+
+      <div class="t-hero" id="t-hero">
+        <dl class="hero-meta">
+          <div><dt data-pt="Baseada em" data-en="Based in">Baseada em</dt><dd>Lisboa, PT</dd></div>
+          <div><dt data-pt="De" data-en="From">De</dt><dd>Rio de Janeiro, BR</dd></div>
+          <div class="hide-s"><dt data-pt="Agora" data-en="Now">Agora</dt><dd data-pt="Diretora de Arte Comercial, Aventura Entretenimento" data-en="Commercial Art Director, Aventura Entretenimento">Diretora de Arte Comercial, Aventura Entretenimento</dd></div>
+        </dl>
+        <h1 class="wordmark" id="wordmark" aria-label="luiza gueiros"><span class="w-line">luiza</span><span class="w-line">gueiros<span class="caret" aria-hidden="true">_</span></span></h1>
+        <p class="lede" data-pt="Designer gráfica. Branding, direção de arte, design editorial e comunicação visual, entre o Rio de Janeiro e Lisboa." data-en="Graphic designer. Branding, art direction, editorial design and visual communication, between Rio de Janeiro and Lisbon.">Designer gráfica. Branding, direção de arte, design editorial e comunicação visual, entre o Rio de Janeiro e Lisboa.</p>
+        <p class="meta scroll-cue" data-pt="Role para girar ↓" data-en="Scroll to turn ↓">Role para girar ↓</p>
+      </div>
+
+      <div class="t-info" id="t-info" aria-live="polite">
+        <p class="meta"><span id="ti-n">01</span> / <span id="ti-total">08</span></p>
+        <h2 class="ti-title"><a id="ti-link" href="#matoli-gelato"><span id="ti-title">matoli gelato</span><span class="caret" aria-hidden="true">_</span></a></h2>
+        <p class="meta dim" id="ti-sub"></p>
+        <a class="meta ti-open link" id="ti-open" href="#matoli-gelato" data-pt="Ver projeto →" data-en="View project →">Ver projeto →</a>
+      </div>
+
+      <ol class="t-nav" id="t-nav" aria-label="Projetos"></ol>
+      <div class="t-bar" aria-hidden="true"><i id="t-prog"></i></div>
+      <noscript><p class="meta" style="position:absolute;left:var(--m);bottom:24px">Ative o JavaScript para ver os projetos em 3D.</p></noscript>
+    </div>
+  </section>
+
+  <section class="index" id="indice" aria-labelledby="index-h">
+    <div class="sec-head">
+      <h2 id="index-h" class="sec-title"><span data-pt="Índice" data-en="Index">Índice</span><span class="us" aria-hidden="true">_</span></h2>
+      <span class="meta" id="count"></span>
+    </div>
+    <div class="rows-head meta" aria-hidden="true">
+      <span>Nº</span><span data-pt="Projeto" data-en="Project">Projeto</span><span class="hide-s" data-pt="Disciplina" data-en="Discipline">Disciplina</span><span data-pt="Ano" data-en="Year">Ano</span>
+    </div>
+    <ol class="rows" id="rows"></ol>
+  </section>
+  <figure class="peek" id="peek" aria-hidden="true"><img id="peek-img" alt=""></figure>
+
+  <section class="about" id="sobre" aria-labelledby="about-h">
+    <div class="about-grid">
+      <div class="sec-head on-wine">
+        <h2 id="about-h" class="sec-title"><span data-pt="Sobre" data-en="About">Sobre</span><span class="us" aria-hidden="true">_</span></h2>
+        <span class="meta">LG—2026</span>
+      </div>
+      <figure class="portrait">
+        <div class="p-frame"><img src="img/portrait-00.jpg" width="621" height="777" alt="Retrato a preto e branco de Luiza Gueiros num miradouro em Lisboa" loading="lazy"></div>
+        <figcaption class="meta">Lisboa</figcaption>
+      </figure>
+      <div class="about-body">
+        <p class="statement" data-pt="Sou uma designer gráfica nascida e criada no Rio de Janeiro, atualmente baseada em Lisboa. Tenho um olhar atento aos detalhes, paixão por tipografia e diagramação, e acredito no design como uma ferramenta estratégica." data-en="I’m a graphic designer born and raised in Rio de Janeiro, now based in Lisbon. I have a keen eye for detail, a passion for type and layout, and I believe in design as a strategic tool.">Sou uma designer gráfica nascida e criada no Rio de Janeiro, atualmente baseada em Lisboa. Tenho um olhar atento aos detalhes, paixão por tipografia e diagramação, e acredito no design como uma ferramenta estratégica.</p>
+
+        <div class="cv">
+          <h3 class="cv-h"><span data-pt="Experiência" data-en="Experience">Experiência</span><span class="us">_</span></h3>
+          <ul class="cv-list" id="cv-exp"></ul>
+          <h3 class="cv-h"><span data-pt="Formação" data-en="Education">Formação</span><span class="us">_</span></h3>
+          <ul class="cv-list" id="cv-edu"></ul>
+          <div class="cv-cols">
+            <div>
+              <h3 class="cv-h"><span data-pt="Competências" data-en="Skills">Competências</span><span class="us">_</span></h3>
+              <ul class="sq" id="cv-skills"></ul>
+            </div>
+            <div>
+              <h3 class="cv-h"><span data-pt="Ferramentas" data-en="Tools">Ferramentas</span><span class="us">_</span></h3>
+              <ul class="sq" id="cv-tools"></ul>
+              <h3 class="cv-h"><span data-pt="Idiomas" data-en="Languages">Idiomas</span><span class="us">_</span></h3>
+              <ul class="sq" id="cv-lang"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto" aria-labelledby="contact-h">
+    <div class="sec-head">
+      <h2 id="contact-h" class="sec-title"><span data-pt="Contacto" data-en="Contact">Contacto</span><span class="us" aria-hidden="true">_</span></h2>
+      <span class="meta" id="clock">LIS --:--</span>
+    </div>
+    <button type="button" class="email" id="email" data-copy="gueirosluiza@gmail.com" data-cursor="copiar_">gueirosluiza<wbr>@gmail.com</button>
+    <p class="meta dim copied" id="copied" aria-live="polite"></p>
+    <dl class="contact-meta">
+      <div><dt data-pt="Telefone" data-en="Phone">Telefone</dt><dd>+351 912 167 087</dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/luizatgueiros/" rel="noopener">@luizatgueiros</a></dd></div>
+      <div><dt data-pt="Disponível para" data-en="Available for">Disponível para</dt><dd data-pt="Branding, identidade visual, direção de arte, design editorial" data-en="Branding, visual identity, art direction, editorial design">Branding, identidade visual, direção de arte, design editorial</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="mark">luiza gueiros<span class="caret">_</span></span>
+  <span class="meta" data-pt="© 2026 — todos os projetos são de autoria de Luíza Gueiros" data-en="© 2026 — all projects by Luíza Gueiros">© 2026 — todos os projetos são de autoria de Luíza Gueiros</span>
+  <span class="meta hide-s" data-pt="Feito entre Lisboa e o Rio" data-en="Made between Lisbon and Rio">Feito entre Lisboa e o Rio</span>
+  <a class="meta" href="#top">↑ <span data-pt="Topo" data-en="Top">Topo</span></a>
+</footer>
+
+<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
+  <div class="case-bar">
+    <button type="button" class="meta link" data-close>← <span data-pt="Índice" data-en="Index">Índice</span></button>
+    <span class="meta" id="case-pos"></span>
+    <button type="button" class="meta link" data-close><span data-pt="Fechar" data-en="Close">Fechar</span> ×</button>
+  </div>
+  <article class="case-body" id="case-body"></article>
+</div>
+
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+<div class="cursor-label" id="cursor" aria-hidden="true"></div>
+<div class="grid-overlay" id="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
