@@ -241,7 +241,17 @@ ol,ul{list-style:none}
  #t-nav li{flex:1}
  #t-nav button{width:100%}
 }
-.frame img[src$="matoli-07.jpg"]{object-position:94% center}
+/* Matoli cup centre is x=722 on the 1037 × 777 print.
+   Anchor it to the changing frame centre, stopping at the right edge. */
+.frame:has(> img[src$="matoli-07.jpg"]){container-type:size}
+.frame img[src$="matoli-07.jpg"]{
+  object-position:84% center;
+}
+@supports (width:1cqh) and selector(:has(img)){
+  .frame img[src$="matoli-07.jpg"]{
+    object-position:min(0px,max(100cqw - 133.462cqh,50cqw - 92.922cqh)) center;
+  }
+}
 @media(max-width:700px){.mast h1{font-size:min(15.4vw,22svh)}.mast{height:calc(min(24vw,28svh) * (1 - var(--fold)))}}
 @media(max-height:480px){.legend{display:none}.caption{padding:5px 0;gap:4px}}
 
