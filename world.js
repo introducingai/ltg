@@ -37,20 +37,87 @@
       return slot;
     }));
   }
+  const salutations={
+    pt:['olá, boa madrugada!','olá, bom dia!','olá, boa tarde!','olá, boa noite!','boa noite!'],
+    en:['good night!','hello, good morning!','hello, good afternoon!','hello, good evening!','good night!'],
+    zh:['夜深了，你好！','你好，早上好！','你好，下午好！','你好，晚上好！','晚安！']
+  };
+  const sample=$('.sample'),languages=['pt','en','zh'];
+  const selected=()=>chinese?'zh':root.lang;
+  const period=hour=>hour<5?0:hour<12?1:hour<18?2:hour<22?3:4;
+  let scrolling=false,stopTimer,cycleTimer,travel=0,previousY=0,lastPaint=0;
   function greet(){
-    greeting.lang=chinese?'zh':root.lang;
-    flip(greeting,words[greeting.lang][line]);
+    if(scrolling)return;
+    const lang=selected();
+    greeting.lang=lang;
+    const text=line===0?salutations[lang][period(new Date().getHours())]:words[lang][line%words[lang].length];
+    if(greeting.getAttribute('aria-label')!==text)flip(greeting,text);
     $('#zh').setAttribute('aria-pressed',String(chinese));
   }
-  setInterval(()=>{
-    if(!paused&&!document.hidden&&!reduced.matches&&menu.hidden){
-      line=(line+1)%5; greet();
+  function cycle(){
+    clearTimeout(cycleTimer);
+    cycleTimer=setTimeout(()=>{
+      if(!paused&&!document.hidden&&!reduced.matches&&menu.hidden){
+        // Local greeting, four conversation starters, then the closing question.
+        line=(line+1)%(words[selected()].length+1);
+      }
+      greet();cycle();
+    },4300);
+  }
+  cycle();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){line=0;greet();cycle()}});
+  function scrollQuestion(){
+    const lang=languages[(languages.indexOf(selected())+Math.floor(travel/240))%3];
+    if(greeting.lang!==lang||!scrolling){
+      greeting.lang=lang;
+      flip(greeting,words[lang][0]);
     }
-  },4300);
+  }
+  function weave(){
+    const width=Math.min(360,Math.ceil(sample.clientWidth/7)+2);
+    const glyphs='  .:/+*#%@',phase=scrollY*.016;
+    const rows=[];
+    for(let y=0;y<4;y++){
+      let row='';
+      for(let x=0;x<width;x++){
+        const wave=Math.sin(x*.29+phase+y*.89)*Math.cos(x*.12-phase*.6-y*.75);
+        row+=glyphs[Math.round((wave+1)*.5*(glyphs.length-1))];
+      }
+      rows.push(row);
+    }
+    sample.textContent=rows.join('\n');
+  }
+  function settle(){
+    clearTimeout(stopTimer);
+    if(!scrolling)return;
+    scrolling=false;
+    sample.textContent='';
+    gate.classList.remove('rolling');
+    greet();cycle();
+  }
+  addEventListener('scroll',()=>{
+    if(menu.hidden||paused||reduced.matches)return;
+    travel+=Math.min(240,Math.abs(scrollY-previousY));
+    previousY=scrollY;
+    const now=performance.now();
+    scrollQuestion();
+    if(!scrolling||now-lastPaint>48){
+      gate.classList.add('rolling');
+      weave();lastPaint=now;
+    }
+    scrolling=true;
+    clearTimeout(stopTimer);stopTimer=setTimeout(settle,380);
+  },{passive:true});
   function expand(open){
+    if(open===!menu.hidden)return;
     menu.hidden=!open;
     greeting.setAttribute('aria-expanded',String(open));
     $('#bar').classList.toggle('expanded',open);
+    if(open){
+      previousY=scrollY;travel=0;
+    }else{
+      settle();cycle();
+    }
   }
   let timer;
   gate.onpointerenter=e=>{
@@ -70,7 +137,7 @@
     if(!e.target.matches('[data-lang],#zh'))return;
     chinese=e.target.id==='zh'&&!chinese;
     try{localStorage.setItem('lg-board',chinese?'zh':'')}catch{}
-    line=0; labels();
+    line=0; labels();cycle();
   });
   function labels(){
     $('#mode').setAttribute('aria-checked',String(inverted));

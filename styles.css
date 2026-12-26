@@ -266,8 +266,7 @@ ol,ul{list-style:none}
 .expanded #greeting span:after,#verse span:after{content:"";position:absolute;inset:50% 0 auto;height:1px;background:#8887}
 #departure{position:absolute;top:100%;left:0;right:0;background:var(--paper);color:var(--ink);padding:0 var(--m) 20px;border-bottom:1px solid var(--ink);font:13px var(--f-mono)}
 #departure:not([hidden]){display:flex;align-items:center;gap:1.4em;flex-wrap:wrap}
-.sample{width:100%;height:56px;background:radial-gradient(circle at 0 0,transparent 30%,var(--ink) 31% 36%,transparent 37% 46%,var(--ink) 47% 51%,transparent 52%) 0 0/28px 28px,radial-gradient(circle at 100% 100%,transparent 30%,var(--ink) 31% 36%,transparent 37% 46%,var(--ink) 47% 51%,transparent 52%) 0 0/28px 28px;animation:tiles 8s linear infinite}
-@keyframes tiles{to{background-position:56px 0,-56px 0}}
+.sample{width:100%;height:56px;background:radial-gradient(circle at 0 0,transparent 30%,var(--ink) 31% 36%,transparent 37% 46%,var(--ink) 47% 51%,transparent 52%) 0 0/28px 28px,radial-gradient(circle at 100% 100%,transparent 30%,var(--ink) 31% 36%,transparent 37% 46%,var(--ink) 47% 51%,transparent 52%) 0 0/28px 28px}
 #switch{padding:10px 15px;background:var(--ink);color:var(--paper)}
 #languageHint{margin-left:auto;border-bottom:1px dotted}
 #departure a:hover,#return:hover,#hold:hover{text-decoration:underline}
@@ -318,3 +317,16 @@ ol,ul{list-style:none}
 @media(max-width:700px){#verse{font-size:3.32vw}}
 @media(max-width:390px){.nav{gap:8px;font-size:11px}.lang{gap:2px}#mode{margin-right:1px;width:38px}}
 #verse{transform:translateY(min(24svh,29vw))}
+
+/* Keep the hover region stable as the letters change width. */
+.expanded #gate{justify-self:stretch}
+#gate.rolling .sample{background:none;white-space:pre;overflow:hidden;font:12px/14px var(--f-mono);letter-spacing:0;direction:ltr}
+#gate.rolling #greeting span{animation:board-turn .24s ease-out backwards}
+@keyframes board-turn{
+  0%{transform:rotateX(-89deg);opacity:.2}
+  45%{transform:rotateX(32deg);background:var(--paper);color:var(--ink)}
+  78%{transform:rotateX(-12deg)}
+  100%{transform:rotateX(0)}
+}
+@media(max-width:970px){.expanded #greeting:lang(zh){font-size:min(20px,4.6vw)}}
+@media(prefers-reduced-motion:reduce){#gate.rolling #greeting span{animation:none}}
