@@ -372,3 +372,26 @@ html:lang(zh){font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",san
 :lang(zh) #verse{font-size:min(4.6vw,3.6svh)}
 :lang(zh) #ti-sub{display:none}
 @media(max-width:700px){:lang(zh) #ti-link{font-size:clamp(16px,4.6vw,23px)}}
+
+/* Singular's seal sits 4% from the top and left. Keep that corner
+   fixed through the scroll zoom and hover. On tall panels show the
+   complete campaign print on a forest-green mount. */
+.frame:has(> img[src$="singular-02.jpg"]){
+  container-type:size;
+  background:#102415;
+}
+.frame img[src$="singular-02.jpg"]{
+  object-position:left top;
+  transform-origin:left top;
+}
+@container (aspect-ratio < 5/4) or (aspect-ratio > 8/3){
+  .frame img[src$="singular-02.jpg"]{
+    object-fit:contain;
+    object-position:center;
+    transform-origin:center;
+    scale:.957;
+  }
+  @media(hover:hover) and (prefers-reduced-motion:no-preference){
+    .frame:hover img[src$="singular-02.jpg"]{scale:1}
+  }
+}
