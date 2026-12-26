@@ -13,6 +13,9 @@
   /* ---------- idioma ---------- */
   let lang = 'pt';
   try { lang = localStorage.getItem('lg-lang') || 'pt'; } catch (e) {}
+  if(!['pt','en','zh'].includes(lang)) lang='pt';
+  const titleOf=p=>lang==='zh'?p.zhTitle:p.title;
+  const siteTitle=()=> 'luiza gueiros — '+({pt:'design gráfico',en:'graphic design',zh:'平面设计'})[lang];
   const t = o => (o && typeof o === 'object') ? (o[lang] || o.pt) : (o || '');
   const pick = s => { const [a, b] = String(s).split('|'); return lang === 'en' && b !== undefined ? b : a; };
   const UI = {
@@ -25,6 +28,7 @@
     hexCopied: { pt: 'copiado', en: 'copied' }
   };
 
+  for(const [key,value] of Object.entries(ZH.ui)) UI[key].zh=value;
   const CV = {
     exp: [
       ['2019 — atual|2019 — now', 'Diretora de Arte Comercial|Commercial Art Director', 'Aventura Entretenimento',
@@ -50,7 +54,12 @@
   };
 
   function applyStatic() {
-    document.documentElement.lang = lang === 'en' ? 'en' : 'pt';
+    document.documentElement.lang=lang;
+    document.title=siteTitle();
+    const labels={'#bar .mark':['luiza gueiros, início','Luiza Gueiros, home','Luiza Gueiros 首页'],'.nav':['Principal','Navigation','主导航'],'.lang':['Idioma','Language','语言'],'#prints':['Projetos','Projects','项目']};
+    const ix=['pt','en','zh'].indexOf(lang);
+    for(const [selector,values] of Object.entries(labels)) $(selector).setAttribute('aria-label',values[ix]);
+    $('.p-frame img').alt=['Luiza Gueiros num miradouro em Lisboa','Luiza Gueiros at a Lisbon viewpoint','路易莎在里斯本的观景台'][ix];
     $$('[data-pt]').forEach(el => { el.textContent = el.dataset[lang] || el.dataset.pt; });
     $$('.lang [data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     $('#count').textContent = pad(N) + ' ' + t(UI.projects);
@@ -65,29 +74,30 @@
       <li class="row" data-i="${i}">
         <a href="#${esc(p.slug)}" data-cursor="${esc(t(UI.view))}">
           <span class="n">${pad(i + 1)}</span>
-          <span class="t">${esc(p.title)}</span>
+          <span class="t">${esc(titleOf(p))}</span>
           <span class="d">${esc(t(p.discipline))} · ${esc(t(p.sector))}</span>
           <span class="y">${esc(p.year)}</span>
         </a>
       </li>`).join('');
-    $('#t-nav').innerHTML = P.map((p, i) => `<li><button type="button" data-i="${i}"><span class="lbl">${esc(p.title)}</span> ${pad(i + 1)}</button></li>`).join('');
+    $('#t-nav').innerHTML = P.map((p, i) => `<li><button type="button" data-i="${i}"><span class="lbl">${esc(titleOf(p))}</span> ${pad(i + 1)}</button></li>`).join('');
   }
   function renderCV() {
+    const cv=lang==="zh"?ZH:CV;
     const item = r => `<li><span class="when">${esc(pick(r[0]))}</span><div><b>${esc(pick(r[1]))}</b>${r[2] ? `<span class="org">${esc(r[2])}</span>` : ''}<p>${esc(pick(r[3]))}</p></div></li>`;
-    $('#cv-exp').innerHTML = CV.exp.map(item).join('');
-    $('#cv-edu').innerHTML = CV.edu.map(item).join('');
-    $('#cv-skills').innerHTML = CV.skills.map(s => `<li>${esc(pick(s))}</li>`).join('');
+    $('#cv-exp').innerHTML = cv.exp.map(item).join('');
+    $('#cv-edu').innerHTML = cv.edu.map(item).join('');
+    $('#cv-skills').innerHTML = cv.skills.map(s => `<li>${esc(pick(s))}</li>`).join('');
     /* ferramentas e idiomas: texto fixo escrito aqui */
     $('#cv-tools').innerHTML = [
       'Adobe <small>InDesign · Photoshop · Illustrator · Lightroom</small>', 'Figma',
-      (lang === 'en' ? 'Presentations' : 'Apresentação') + ' <small>PowerPoint · Keynote</small>',
-      (lang === 'en' ? 'AI' : 'IA') + ' <small>ChatGPT · Claude · Midjourney</small>'
+      (lang==='zh'?'演示文稿':lang === 'en' ? 'Presentations' : 'Apresentação') + ' <small>PowerPoint · Keynote</small>',
+      (lang==='zh'?'人工智能':lang === 'en' ? 'AI' : 'IA') + ' <small>ChatGPT · Claude · Midjourney</small>'
     ].map(s => `<li>${s}</li>`).join('');
-    $('#cv-lang').innerHTML = [
+    $('#cv-lang').innerHTML = (lang==='zh'?['葡萄牙语 · 母语','英语 · 流利','西班牙语 · 熟练']:[
       lang === 'en' ? 'Portuguese <small>native</small>' : 'Português <small>nativo</small>',
       lang === 'en' ? 'English <small>fluent</small>' : 'Inglês <small>fluente</small>',
       lang === 'en' ? 'Spanish <small>proficient</small>' : 'Espanhol <small>proficiente</small>'
-    ].map(s => `<li>${s}</li>`).join('');
+    ]).map(s => `<li>${s}</li>`).join('');
   }
 
   /* ---------- imagens ---------- */
@@ -153,10 +163,10 @@
   function onActive(i) {
     const p = P[i];
     $('#ti-n').textContent = pad(i + 1);
-    $('#ti-title').textContent = p.title;
+    $('#ti-title').textContent = titleOf(p);
     $('#ti-sub').textContent = [t(p.discipline), p.client, p.year].join(' · ');
     $('#ti-link').href = '#' + p.slug;
-    active = i; spread.href = '#' + p.slug; spread.setAttribute('aria-label',p.title);
+    active = i; spread.href = '#' + p.slug; spread.setAttribute('aria-label',titleOf(p));
     $$('#t-nav button').forEach(b => b.setAttribute('aria-current',String(+b.dataset.i === i)));
   }
   function bindPeek() {
@@ -194,34 +204,34 @@
 
   function buildCase(pi) {
     const p = P[pi], nx = P[(pi + 1) % N], cov = p.images[0];
-    const meta = [[UI.client, p.client], [UI.sector, t(p.sector)], [UI.discipline, t(p.discipline)], [UI.date, t(p.date)], [UI.place, p.place]].filter(m => m[1]);
+    const meta = [[UI.client, p.client], [UI.sector, t(p.sector)], [UI.discipline, t(p.discipline)], [UI.date, t(p.date)], [UI.place, lang==='zh'?({'Lisboa':'里斯本','Rio de Janeiro':'里约热内卢'})[p.place]:p.place]].filter(m => m[1]);
     let fig = 1;
     const gal = layout(p.images.slice(1)).map(([im, cls]) => {
       fig++;
-      const cap = pick(im[3] + '|' + im[4]);
-      return `<figure class="fig ${cls}"><div class="ph"><img src="img/${esc(im[0])}.jpg" width="${im[1]}" height="${im[2]}" alt="${esc(p.title + ' — ' + cap)}" loading="lazy" decoding="async"></div><figcaption class="meta">Fig. ${pad(fig)} — ${esc(cap)}</figcaption></figure>`;
+      const cap = lang==="zh"?im[5]:pick(im[3] + '|' + im[4]);
+      return `<figure class="fig ${cls}"><div class="ph"><img src="img/${esc(im[0])}.jpg" width="${im[1]}" height="${im[2]}" alt="${esc(titleOf(p) + ' — ' + cap)}" loading="lazy" decoding="async"></div><figcaption class="meta">${lang==="zh"?"图":"Fig."} ${pad(fig)} — ${esc(cap)}</figcaption></figure>`;
     }).join('');
-    const covCap = pick(cov[3] + '|' + cov[4]);
+    const covCap = lang==="zh"?cov[5]:pick(cov[3] + '|' + cov[4]);
     return `
       <header class="c-head">
         <p class="c-n">${pad(pi + 1)} / ${pad(N)}</p>
-        <h2 class="c-title" id="case-title">${esc(p.title)}<span class="caret" aria-hidden="true">_</span></h2>
+        <h2 class="c-title" id="case-title">${esc(titleOf(p))}<span class="caret" aria-hidden="true">_</span></h2>
         <ul class="leaders c-meta">${meta.map(m => `<li><span>${esc(t(m[0]))}</span><i></i><span>${esc(m[1])}</span></li>`).join('')}</ul>
       </header>
-      <div class="c-cover"><img src="img/${esc(cov[0])}.jpg" width="${cov[1]}" height="${cov[2]}" alt="${esc(p.title + ' — ' + covCap)}"></div>
-      <p class="meta dim" style="padding-top:8px">Fig. 01 — ${esc(covCap)}</p>
+      <div class="c-cover"><img src="img/${esc(cov[0])}.jpg" width="${cov[1]}" height="${cov[2]}" alt="${esc(titleOf(p) + ' — ' + covCap)}"></div>
+      <p class="meta dim" style="padding-top:8px">${lang==="zh"?"图":"Fig."} 01 — ${esc(covCap)}</p>
       <section class="c-intro">
         <p class="c-text">${esc(t(p.text))}</p>
         <div class="c-pal">
           <p class="meta pal-label">${esc(t(p.paletteOfficial ? UI.palOfficial : UI.palSampled))}</p>
-          <div class="pal">${p.palette.map(c => {
+          <div class="pal">${p.palette.map((c,j) => {
             const light = lum(c[0]) > .55;
-            return `<button type="button" class="sw-btn" data-hex="${esc(c[0])}" style="background:${esc(c[0])};color:${light ? '#121212' : '#f5f4f1'}">${c[1] ? `<b>${esc(c[1])}</b>` : ''}<span>${esc(c[0].toUpperCase())}</span></button>`;
+            return `<button type="button" class="sw-btn" data-hex="${esc(c[0])}" style="background:${esc(c[0])};color:${light ? '#121212' : '#f5f4f1'}">${c[1] ? `<b>${esc(lang==="zh"?ZH.colors[j]:c[1])}</b>` : ''}<span>${esc(c[0].toUpperCase())}</span></button>`;
           }).join('')}</div>
         </div>
       </section>
       <div class="gal">${gal}</div>
-      <a class="c-next" href="#${esc(nx.slug)}"><span class="meta">${esc(t(UI.next))}_ ${pad((pi + 1) % N + 1)}</span><span class="nt">${esc(nx.title)}</span></a>`;
+      <a class="c-next" href="#${esc(nx.slug)}"><span class="meta">${esc(t(UI.next))}_ ${pad((pi + 1) % N + 1)}</span><span class="nt">${esc(titleOf(nx))}</span></a>`;
   }
 
   function openCase(pi) {
@@ -234,7 +244,7 @@
       caseEl.hidden = false; caseEl.scrollTop = 0; caseEl.classList.remove('ready');
       document.documentElement.classList.add('lock');
       $('#case-pos').textContent = pad(pi + 1) + ' / ' + pad(N);
-      document.title = P[pi].title + ' — luiza gueiros';
+      document.title = titleOf(P[pi]) + ' — luiza gueiros';
       const cimg = caseBody.querySelector('.c-cover img');
       const ready = () => requestAnimationFrame(() => caseEl.classList.add('ready'));
       if (cimg.complete) ready(); else { cimg.addEventListener('load', ready, { once: true }); setTimeout(ready, 900); }
@@ -253,7 +263,7 @@
     if (caseEl.hidden) return;
     caseEl.hidden = true; current = -1;
     document.documentElement.classList.remove('lock');
-    document.title = 'luiza gueiros — design gráfico';
+    document.title=siteTitle();
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   function route() {

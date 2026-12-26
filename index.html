@@ -9,11 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=folio3">
 </head>
 <body>
 
-<a class="skip" href="#indice"><span data-pt="Saltar para o índice" data-en="Skip to index">Saltar para o índice</span></a>
+<a class="skip" href="#indice"><span data-pt="Saltar para o índice" data-en="Skip to index" data-zh="跳至作品索引">Saltar para o índice</span></a>
 
 <header class="bar" id="bar">
   <a class="mark" href="#top" aria-label="luiza gueiros, início">lg<span class="caret">_</span></a>
@@ -22,18 +22,18 @@
     <div id="departure" hidden>
       <div class="sample" aria-hidden="true"></div>
       <button id="switch"></button>
-      <a href="mailto:gueirosluiza@gmail.com" data-pt="Me mande uma mensagem" data-en="Send me a message"></a>
-      <button id="languageHint" data-pt="Idioma da saudação" data-en="Greeting language"></button>
+      <a href="mailto:gueirosluiza@gmail.com" data-pt="Me mande uma mensagem" data-en="Send me a message" data-zh="给我留言"></a>
+      <button id="languageHint" data-pt="Idioma do site" data-en="Site language" data-zh="网站语言"></button>
     </div>
   </div>
   <nav class="nav" aria-label="Principal">
-    <a href="#indice" data-pt="Índice" data-en="Index">Índice</a>
-    <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a>
-    <a href="#contacto" data-pt="Contacto" data-en="Contact">Contacto</a>
+    <a href="#indice" data-pt="Índice" data-en="Index" data-zh="索引">Índice</a>
+    <a href="#sobre" data-pt="Sobre" data-en="About" data-zh="关于">Sobre</a>
+    <a href="#contacto" data-pt="Contacto" data-en="Contact" data-zh="联系">Contacto</a>
   </nav>
   <div class="lang" role="group" aria-label="Idioma / Language">
     <button type="button" role="switch" id="mode" aria-checked="false"><i></i></button>
-    <button type="button" data-lang="pt" aria-pressed="true">PT</button><span>/</span><button type="button" data-lang="en" aria-pressed="false">EN</button><span>/</span><button id="zh" lang="zh" aria-pressed="false" title="中文问候 · Chinese greeting">中</button>
+    <button type="button" data-lang="pt" aria-pressed="true">PT</button><span>/</span><button type="button" data-lang="en" aria-pressed="false">EN</button><span>/</span><button id="zh" data-lang="zh" lang="zh" aria-pressed="false" title="简体中文">中</button>
   </div>
 </header>
 
@@ -52,7 +52,7 @@
         <h1>luiza gueiros</h1>
         <svg viewBox="-50 -50 100 100" aria-hidden="true"><ellipse rx="9" ry="49" transform="rotate(0)"/><ellipse rx="9" ry="49" transform="rotate(30)"/><ellipse rx="9" ry="49" transform="rotate(60)"/><ellipse rx="9" ry="49" transform="rotate(90)"/><ellipse rx="9" ry="49" transform="rotate(120)"/><ellipse rx="9" ry="49" transform="rotate(150)"/></svg>
       </div>
-      <div class="legend meta"><span data-pt="Projetos selecionados" data-en="Selected work"></span><span>Rio de Janeiro / Lisboa</span><span data-pt="Role para explorar" data-en="Scroll to explore"></span></div>
+      <div class="legend meta"><span data-pt="Projetos selecionados" data-en="Selected work" data-zh="精选作品"></span><span data-pt="Rio de Janeiro / Lisboa" data-en="Rio de Janeiro / Lisbon" data-zh="里约热内卢 / 里斯本">Rio de Janeiro / Lisboa</span><span data-pt="Role para explorar" data-en="Scroll to explore" data-zh="向下滚动，探索作品"></span></div>
       <a id="spread"></a>
       <div class="caption">
         <span class="meta"><b id="ti-n"></b> / <span id="ti-total"></span></span>
@@ -65,11 +65,11 @@
 
   <section class="index" id="indice" aria-labelledby="index-h">
     <div class="sec-head">
-      <h2 id="index-h" class="sec-title"><span data-pt="Índice" data-en="Index">Índice</span><span class="us" aria-hidden="true">_</span></h2>
+      <h2 id="index-h" class="sec-title"><span data-pt="Índice" data-en="Index" data-zh="索引">Índice</span><span class="us" aria-hidden="true">_</span></h2>
       <span class="meta" id="count"></span>
     </div>
     <div class="rows-head meta" aria-hidden="true">
-      <span>Nº</span><span data-pt="Projeto" data-en="Project">Projeto</span><span class="hide-s" data-pt="Disciplina" data-en="Discipline">Disciplina</span><span data-pt="Ano" data-en="Year">Ano</span>
+      <span data-pt="Nº" data-en="No." data-zh="编号">Nº</span><span data-pt="Projeto" data-en="Project" data-zh="项目">Projeto</span><span class="hide-s" data-pt="Disciplina" data-en="Discipline" data-zh="设计类别">Disciplina</span><span data-pt="Ano" data-en="Year" data-zh="年份">Ano</span>
     </div>
     <ol class="rows" id="rows"></ol>
   </section>
@@ -78,66 +78,76 @@
   <section class="about" id="sobre" aria-labelledby="about-h">
     <div class="about-grid">
       <div class="sec-head on-wine">
-        <h2 id="about-h" class="sec-title"><span data-pt="Sobre" data-en="About">Sobre</span><span class="us" aria-hidden="true">_</span></h2>
+        <h2 id="about-h" class="sec-title"><span data-pt="Sobre" data-en="About" data-zh="关于">Sobre</span><span class="us" aria-hidden="true">_</span></h2>
         <span class="meta">LG—2026</span>
       </div>
       <figure class="portrait">
         <div class="p-frame"><img src="img/portrait-00.jpg" width="621" height="777" alt="Retrato a preto e branco de Luiza Gueiros num miradouro em Lisboa" loading="lazy"></div>
-        <figcaption class="meta">Lisboa</figcaption>
+        <figcaption class="meta" data-pt="Lisboa" data-en="Lisbon" data-zh="里斯本">Lisboa</figcaption>
       </figure>
       <div class="about-body">
-        <p class="statement" data-pt="Sou uma designer gráfica nascida e criada no Rio de Janeiro, atualmente baseada em Lisboa. Tenho um olhar atento aos detalhes, paixão por tipografia e diagramação, e acredito no design como uma ferramenta estratégica." data-en="I’m a graphic designer born and raised in Rio de Janeiro, now based in Lisbon. I have a keen eye for detail, a passion for type and layout, and I believe in design as a strategic tool.">Sou uma designer gráfica nascida e criada no Rio de Janeiro, atualmente baseada em Lisboa. Tenho um olhar atento aos detalhes, paixão por tipografia e diagramação, e acredito no design como uma ferramenta estratégica.</p>
+        <p class="statement" data-pt="Sou uma designer gráfica nascida e criada no Rio de Janeiro, atualmente baseada em Lisboa. Tenho um olhar atento aos detalhes, paixão por tipografia e diagramação, e acredito no design como uma ferramenta estratégica." data-en="I’m a graphic designer born and raised in Rio de Janeiro, now based in Lisbon. I have a keen eye for detail, a passion for type and layout, and I believe in design as a strategic tool." data-zh="我在里约热内卢出生长大，现在是一名常驻里斯本的平面设计师。我注重细节，热爱字体与版式设计。我相信，设计能让品牌更清楚地表达自己。">Sou uma designer gráfica nascida e criada no Rio de Janeiro, atualmente baseada em Lisboa. Tenho um olhar atento aos detalhes, paixão por tipografia e diagramação, e acredito no design como uma ferramenta estratégica.</p>
 
-        <div class="cv">
-          <h3 class="cv-h"><span data-pt="Experiência" data-en="Experience">Experiência</span><span class="us">_</span></h3>
+        <ul class="highlights">
+          <li><b>12+</b><span data-pt="anos em design gráfico e identidade visual" data-en="years in graphic design and visual identity" data-zh="年平面设计与品牌视觉经验"></span></li>
+          <li><b>Aventura</b><span data-pt="Direção de arte para teatro musical no Brasil" data-en="Art direction for musical theatre in Brazil" data-zh="巴西音乐剧艺术指导"></span></li>
+          <li><b>Embelleze</b><span data-pt="Reposicionamento da Novex em Portugal" data-en="Novex brand relaunch in Portugal" data-zh="Novex 葡萄牙市场品牌焕新"></span></li>
+        </ul>
+        <details class="resume">
+          <summary><span data-pt="Mais" data-en="More" data-zh="更多"></span></summary>
+          <div class="cv">
+          <h3 class="cv-h"><span data-pt="Experiência" data-en="Experience" data-zh="工作经历">Experiência</span><span class="us">_</span></h3>
           <ul class="cv-list" id="cv-exp"></ul>
-          <h3 class="cv-h"><span data-pt="Formação" data-en="Education">Formação</span><span class="us">_</span></h3>
+          <h3 class="cv-h"><span data-pt="Formação" data-en="Education" data-zh="教育背景">Formação</span><span class="us">_</span></h3>
           <ul class="cv-list" id="cv-edu"></ul>
           <div class="cv-cols">
             <div>
-              <h3 class="cv-h"><span data-pt="Competências" data-en="Skills">Competências</span><span class="us">_</span></h3>
+              <h3 class="cv-h"><span data-pt="Competências" data-en="Skills" data-zh="专业技能">Competências</span><span class="us">_</span></h3>
               <ul class="sq" id="cv-skills"></ul>
             </div>
             <div>
-              <h3 class="cv-h"><span data-pt="Ferramentas" data-en="Tools">Ferramentas</span><span class="us">_</span></h3>
+              <h3 class="cv-h"><span data-pt="Ferramentas" data-en="Tools" data-zh="工具">Ferramentas</span><span class="us">_</span></h3>
               <ul class="sq" id="cv-tools"></ul>
-              <h3 class="cv-h"><span data-pt="Idiomas" data-en="Languages">Idiomas</span><span class="us">_</span></h3>
+              <h3 class="cv-h"><span data-pt="Idiomas" data-en="Languages" data-zh="语言">Idiomas</span><span class="us">_</span></h3>
               <ul class="sq" id="cv-lang"></ul>
             </div>
           </div>
-        </div>
+          </div>
+        </details>
       </div>
     </div>
   </section>
 
   <section class="contact" id="contacto" aria-labelledby="contact-h">
     <div class="sec-head">
-      <h2 id="contact-h" class="sec-title"><span data-pt="Contacto" data-en="Contact">Contacto</span><span class="us" aria-hidden="true">_</span></h2>
+      <h2 id="contact-h" class="sec-title"><span data-pt="Contacto" data-en="Contact" data-zh="联系">Contacto</span><span class="us" aria-hidden="true">_</span></h2>
       <span class="meta" id="clock">LIS --:--</span>
     </div>
     <button type="button" class="email" id="email" data-copy="gueirosluiza@gmail.com" data-cursor="copiar_">gueirosluiza<wbr>@gmail.com</button>
     <p class="meta dim copied" id="copied" aria-live="polite"></p>
     <dl class="contact-meta">
-      <div><dt data-pt="Telefone" data-en="Phone">Telefone</dt><dd>+351 912 167 087</dd></div>
+      <div><dt data-pt="Telefone" data-en="Phone" data-zh="电话">Telefone</dt><dd>+351 912 167 087</dd></div>
       <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/luizatgueiros/" rel="noopener">@luizatgueiros</a></dd></div>
-      <div><dt data-pt="Disponível para" data-en="Available for">Disponível para</dt><dd data-pt="Branding, identidade visual, direção de arte, design editorial" data-en="Branding, visual identity, art direction, editorial design">Branding, identidade visual, direção de arte, design editorial</dd></div>
+      <div><dt data-pt="Disponível para" data-en="Available for" data-zh="合作领域">Disponível para</dt><dd data-pt="Branding, identidade visual, direção de arte, design editorial" data-en="Branding, visual identity, art direction, editorial design" data-zh="品牌设计、视觉识别、艺术指导与出版设计">Branding, identidade visual, direção de arte, design editorial</dd></div>
     </dl>
   </section>
 </main>
 
 <footer class="foot">
   <span class="mark">luiza gueiros<span class="caret">_</span></span>
-  <span class="meta" data-pt="© 2026 — todos os projetos são de autoria de Luíza Gueiros" data-en="© 2026 — all projects by Luíza Gueiros">© 2026 — todos os projetos são de autoria de Luíza Gueiros</span>
-  <span class="meta hide-s" data-pt="Feito entre Lisboa e o Rio" data-en="Made between Lisbon and Rio">Feito entre Lisboa e o Rio</span>
-  <a class="meta" href="#top"><span data-pt="Topo" data-en="Top">Topo</span></a>
-  <span id="visits" class="meta"></span>
+  <span class="meta" data-pt="© 2026 — todos os projetos são de autoria de Luíza Gueiros" data-en="© 2026 — all projects by Luíza Gueiros" data-zh="© 2026 — 所有作品均由 Luiza Gueiros 创作">© 2026 — todos os projetos são de autoria de Luíza Gueiros</span>
+  <span class="meta hide-s" data-pt="Feito entre Lisboa e o Rio" data-en="Made between Lisbon and Rio" data-zh="制作于里斯本与里约之间">Feito entre Lisboa e o Rio</span>
+  <a class="meta" href="#top"><span data-pt="Topo" data-en="Top" data-zh="回到顶部">Topo</span></a>
+  <details class="counter"><summary id="visits" class="meta"></summary>
+    <p data-pt="Aberturas neste navegador, incluindo recarregamentos." data-en="Page loads in this browser, including refreshes." data-zh="仅统计此浏览器中的页面访问次数，含刷新。"></p>
+  </details>
 </footer>
 
 <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
   <div class="case-bar">
-    <button type="button" class="meta link" data-close><span data-pt="Índice" data-en="Index">Índice</span></button>
+    <button type="button" class="meta link" data-close><span data-pt="Índice" data-en="Index" data-zh="索引">Índice</span></button>
     <span class="meta" id="case-pos"></span>
-    <button type="button" class="meta link" data-close><span data-pt="Fechar" data-en="Close">Fechar</span> ×</button>
+    <button type="button" class="meta link" data-close><span data-pt="Fechar" data-en="Close" data-zh="关闭">Fechar</span> ×</button>
   </div>
   <article class="case-body" id="case-body"></article>
 </div>
@@ -147,8 +157,9 @@
 <div class="grid-overlay" id="grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <script src="data.js"></script>
-<script src="app.js"></script>
+<script src="zh.js?v=folio3"></script>
+<script src="app.js?v=folio3"></script>
 <script src="three-math.js"></script>
-<script src="world.js"></script>
+<script src="world.js?v=folio3"></script>
 </body>
 </html>

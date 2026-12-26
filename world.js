@@ -19,14 +19,14 @@
     ['o sol se parte em gomos','the sun splits into slices'],
     ['o espaço entre duas linhas','the space between two lines']
   ];
-  let count=1, chinese=false;
+  let count=1;
   try{
     count=Number(localStorage.getItem('lg-visits')||0)+1;
     localStorage.setItem('lg-visits',String(count));
-    chinese=localStorage.getItem('lg-board')==='zh';
+
   }catch{}
   let inverted=count%3===2, line=0, paused=reduced.matches, current=-1;
-  const en=()=>root.lang==='en', tr=(pt,eng)=>en()?eng:pt;
+  const tr=(pt,en,zh)=>({pt,en,zh})[root.lang];
   function flip(el,text){
     el.setAttribute('aria-label',text);
     el.replaceChildren(...Array.from(text,(c,i)=>{
@@ -43,7 +43,7 @@
     zh:['夜深了，你好！','你好，早上好！','你好，下午好！','你好，晚上好！','晚安！']
   };
   const sample=$('.sample'),languages=['pt','en','zh'];
-  const selected=()=>chinese?'zh':root.lang;
+  const selected=()=>root.lang;
   const period=hour=>hour<5?0:hour<12?1:hour<18?2:hour<22?3:4;
   let scrolling=false,stopTimer,cycleTimer,travel=0,previousY=0,lastPaint=0;
   function greet(){
@@ -52,7 +52,7 @@
     greeting.lang=lang;
     const text=line===0?salutations[lang][period(new Date().getHours())]:words[lang][line%words[lang].length];
     if(greeting.getAttribute('aria-label')!==text)flip(greeting,text);
-    $('#zh').setAttribute('aria-pressed',String(chinese));
+
   }
   function cycle(){
     clearTimeout(cycleTimer);
@@ -73,15 +73,18 @@
       flip(greeting,words[lang][0]);
     }
   }
+  let cursorX=0,cursorY=0;
   function weave(){
     const width=Math.min(360,Math.ceil(sample.clientWidth/7)+2);
-    const glyphs='  .:/+*#%@',phase=scrollY*.016;
+    const glyphs='  .:/+*#%@',phase=scrollY*.016+cursorY*.071;
     const rows=[];
     for(let y=0;y<4;y++){
       let row='';
       for(let x=0;x<width;x++){
         const wave=Math.sin(x*.29+phase+y*.89)*Math.cos(x*.12-phase*.6-y*.75);
-        row+=glyphs[Math.round((wave+1)*.5*(glyphs.length-1))];
+        const pulse=Math.exp(-Math.abs(x-cursorX)/8);
+        const noise=sin(x*37+y*13+cursorY*.41);
+        row+=glyphs[Math.round((wave*(1-pulse)+noise*pulse+1)*.5*(glyphs.length-1))];
       }
       rows.push(row);
     }
@@ -95,10 +98,8 @@
     gate.classList.remove('rolling');
     greet();cycle();
   }
-  addEventListener('scroll',()=>{
-    if(menu.hidden||paused||reduced.matches)return;
-    travel+=Math.min(240,Math.abs(scrollY-previousY));
-    previousY=scrollY;
+  function animateBoard(delta){
+    travel+=Math.min(240,delta);
     const now=performance.now();
     scrollQuestion();
     if(!scrolling||now-lastPaint>48){
@@ -107,6 +108,18 @@
     }
     scrolling=true;
     clearTimeout(stopTimer);stopTimer=setTimeout(settle,380);
+  }
+  addEventListener('scroll',()=>{
+    if(menu.hidden||paused||reduced.matches)return;
+    animateBoard(Math.abs(scrollY-previousY));previousY=scrollY;
+  },{passive:true});
+  gate.addEventListener('pointermove',e=>{
+    if(menu.hidden||paused||reduced.matches||e.pointerType==='touch')return;
+    const dy=e.clientY-cursorY;
+    cursorY=e.clientY;
+    if(dy<=0)return;
+    cursorX=(e.clientX-sample.getBoundingClientRect().left)/7;
+    animateBoard(dy*5);
   },{passive:true});
   function expand(open){
     if(open===!menu.hidden)return;
@@ -114,7 +127,7 @@
     greeting.setAttribute('aria-expanded',String(open));
     $('#bar').classList.toggle('expanded',open);
     if(open){
-      previousY=scrollY;travel=0;
+      previousY=scrollY;travel=0;cursorY=0;
     }else{
       settle();cycle();
     }
@@ -135,19 +148,26 @@
   };
   $('.lang').addEventListener('click',e=>{
     if(!e.target.matches('[data-lang],#zh'))return;
-    chinese=e.target.id==='zh'&&!chinese;
-    try{localStorage.setItem('lg-board',chinese?'zh':'')}catch{}
+    settle();
+    updatePortrait();
     line=0; labels();cycle();
   });
   function labels(){
     $('#mode').setAttribute('aria-checked',String(inverted));
-    $('#mode').setAttribute('aria-label',tr('Modo escuro','Dark mode'));
+    $('#mode').setAttribute('aria-label',tr('Modo escuro','Dark mode','深色模式'));
     greet();
-    $('#visits').textContent=tr('visitas locais ','local visits ')+String(count).padStart(6,'0');
-    $('#switch').textContent=inverted?tr('Voltar ao portfólio','Back to portfolio'):tr('Entrar no avesso','Enter the reverse');
-    $('#return').textContent=tr('Portfólio','Portfolio');
-    $('#hold').textContent=paused?tr('Animar','Play'):tr('Pausar','Pause');
-    $('#note').textContent=tr('Role para explorar','Scroll to explore');
+    const visits=$('#visits'),digits=String(count).padStart(6,'0');
+    const name=tr('Visitas','Visits','访问次数');
+    visits.setAttribute('aria-label',name+' '+count);
+    visits.replaceChildren(name,...Array.from(digits,(d,i)=>{
+      const plate=document.createElement('b');
+      plate.textContent=d;plate.style.animationDelay=i*65+'ms';return plate;
+    }));
+    photos.forEach((im,i)=>im.alt=root.lang==='zh'?projects[i].zhTitle:projects[i].title);
+    $('#switch').textContent=inverted?tr('Voltar ao portfólio','Back to portfolio','返回作品集'):tr('Entrar no avesso','Enter the reverse','进入另一面');
+    $('#return').textContent=tr('Portfólio','Portfolio','作品集');
+    $('#hold').textContent=paused?tr('Animar','Play','播放'):tr('Pausar','Pause','暂停');
+    $('#note').textContent=tr('Role para explorar','Scroll to explore','向下滚动，探索作品');
     if(current>=0)caption(current);
   }
   const slots=[3,1,4,1,0,2,0,0];
@@ -162,11 +182,11 @@
   function caption(i){
     current=i;
     const p=projects[i];
-    $('#piece').textContent=p.title;
+    $('#piece').textContent=root.lang==='zh'?p.zhTitle:p.title;
     $('#piece').href=art.href='#'+p.slug;
-    art.setAttribute('aria-label',p.title);
-    $('#movement').textContent=tr('AVESSO','REVERSE')+'   0'+(i+1)+' / 08';
-    flip($('#verse'),poems[i][+en()]);
+    art.setAttribute('aria-label',$('#piece').textContent);
+    $('#movement').textContent=tr('AVESSO','REVERSE','另一面')+'   0'+(i+1)+' / 08';
+    flip($('#verse'),tr(...poems[i],ZH.poems[i]));
     photos.forEach((im,j)=>im.parentElement.classList.toggle('selected',i===j));
   }
 
@@ -388,5 +408,47 @@
   addEventListener('scroll',position,{passive:true});
   addEventListener('resize',resize);
   new MutationObserver(position).observe($('#case'),{attributes:true,attributeFilter:['hidden']});
+  // The three printed surfaces sit behind the portrait, which is cut away
+  // along the lower and right edges without passing through Luiza's face.
+  const frame=$('.p-frame'),portrait=frame.querySelector('img');
+  const layer=document.createElement('canvas');
+  layer.setAttribute('aria-hidden','true');
+  frame.prepend(layer);
+  let portraitFrame=0;
+  function portraitCut(){
+    portraitFrame=0;
+    const b=frame.getBoundingClientRect();
+    if(!b.width||!b.height||b.top>innerHeight||b.bottom<0)return;
+    if(!layer.dataset.ready){
+      layer.width=640;layer.height=800;
+      const g=layer.getContext('2d'),tile=azulejo();
+      for(let i=0;i<640;i+=128)for(let j=0;j<800;j+=128)g.drawImage(tile,i,j,128,128);
+      for(const [y,ip] of [[420,false],[660,true]]){
+        g.save();g.translate(0,y);g.beginPath();g.moveTo(0,800);
+        for(let x=0;x<=640;x+=4)g.lineTo(x,30*sin(x/55)-x*.12);
+        g.lineTo(640,800);g.clip();g.translate(0,-128);paving(g,640,800-y+128,134,ip);g.restore();
+      }
+      layer.dataset.ready='1';
+    }
+    const p=(reduced.matches ? .75:smooth((innerHeight-b.top)/(innerHeight*.78+b.height*.22)));
+    const phase=p*3+(inverted?PI:0),edge=['0% 0%'];
+    for(let y=0;y<=100;y+=2){
+      const inset=y<40?3+3*Math.floor(y/12):12+5*sin(y*.18+phase);
+      edge.push((100-p*inset)+'% '+y+'%');
+    }
+    for(let x=80;x>=0;x-=2){
+      const inset=(9+4*Math.tanh(2*sin(x*.23+phase)))*Math.min(1,x/17,(82-x)/17);
+      edge.push(x+'% '+(100-p*inset)+'%');
+    }
+    portrait.style.clipPath='polygon('+edge.join(',')+')';
+  }
+  function updatePortrait(){
+    if(!portraitFrame)portraitFrame=requestAnimationFrame(portraitCut);
+  }
+  addEventListener('scroll',updatePortrait,{passive:true});
+  addEventListener('resize',updatePortrait);
+  portrait.addEventListener('load',updatePortrait);
+  $('.resume').addEventListener('toggle',updatePortrait);
+  if('ResizeObserver' in window)new ResizeObserver(updatePortrait).observe(frame);
   show(false);
 })();
