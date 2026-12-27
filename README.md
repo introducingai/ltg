@@ -42,3 +42,7 @@ A Hostinger continua a gerir o DNS; não alterar os nameservers, o CNAME do site
 6. Adicionar outros responsáveis em **Configurações > Usuários e permissões** conforme necessário, para manter o controlo independente.
 
 `robots.txt` permite rastreamento e anuncia o sitemap. O sitemap inclui apenas a página canónica e imagens dos projetos; estudos de caso são abertos por fragmentos (`#`) na mesma página, não URLs independentes. Ao adicionar ou remover projetos/imagens, atualizar os itens estáticos de `index.html` e `sitemap.xml`. O site não inventa versões de idioma como URLs separadas.
+
+### Estado em 26/12/2026
+
+A propriedade de domínio foi verificada no Google Search Console (conta Google do responsável pelo domínio), o sitemap foi enviado com estado **Success** e a indexação da página inicial foi solicitada. O Google confirmou a verificação através de CNAME. Preserve o CNAME de verificação do Google (e o TXT de verificação adicional) na Hostinger, além do CNAME de www. A indexação efetiva ainda depende do processamento do Google.
